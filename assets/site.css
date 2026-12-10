@@ -1873,5 +1873,129 @@
   .shot--single { max-width: 980px; }
   .shot--single img { display: block; width: 100%; height: auto; background: var(--bg-elev); }
 
-  /* Roster: same cards as .flow, but a grid without arrows */
-  .flow--roster .flow-step::after { content: none !important; }
+  /* ---------- AGENT ROSTER (AI agents case study) ----------
+     One card per agent on larger screens, a dropdown on phones. The
+     chosen card fills with the accent colour, and only its explanation
+     shows below. The cards are buttons, not .flow-step, so the scroll
+     highlight never paints them green. */
+  .roster {
+    margin: clamp(3rem, 7vw, 5rem) 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .roster > .flow-title { margin-bottom: .5rem; }
+  .roster-hint {
+    margin: 0 0 1.5rem;
+    color: var(--fg-mute);
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+
+  /* Phones: dropdown */
+  .roster-select { display: block; }
+  .roster-select-label {
+    display: block;
+    margin: 0 0 .5rem;
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .roster-select select {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: .95rem 3rem .95rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a3e635' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") no-repeat right 1rem center / 16px 16px;
+    box-shadow: 0 0 24px var(--accent-dim);
+    color: var(--fg);
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+  }
+  .roster-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .roster-select option { background: var(--bg-elev); color: var(--fg); }
+
+  /* Larger screens: cards */
+  .roster-grid { display: none; list-style: none; margin: 0; padding: 0; }
+  .roster-grid li { display: flex; }
+  .roster-card {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    cursor: pointer;
+    display: grid;
+    gap: .45rem;
+    align-content: start;
+    padding: 1.25rem 1.25rem 1.4rem;
+    border: 1px solid var(--border-mid);
+    background: var(--bg);
+    transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .roster-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .roster-when {
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .roster-name {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.08rem;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    transition: color .2s ease;
+  }
+  .roster-note { color: var(--fg-mute); font-size: .9rem; line-height: 1.55; }
+  /* The chosen agent */
+  .roster-card[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 32px var(--accent-glow);
+    cursor: default;
+  }
+  .roster-card[aria-pressed="true"] .roster-when,
+  .roster-card[aria-pressed="true"] .roster-name { color: var(--bg); }
+  .roster-card[aria-pressed="true"] .roster-note { color: rgba(10, 10, 11, .78); }
+  @media (hover: hover) and (pointer: fine) {
+    .roster-card:not([aria-pressed="true"]):hover { border-color: var(--accent); }
+    .roster-card:not([aria-pressed="true"]):hover .roster-name { color: var(--accent); }
+  }
+  @media (min-width: 760px) {
+    .roster-select { display: none; }
+    .roster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  }
+  @media (min-width: 1000px) {
+    .roster-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* The explanation of the chosen agent */
+  .roster-panel { margin: clamp(2rem, 4vw, 2.75rem) 0 0; padding-top: 0; border-top: 0; }
+  .roster-panel[hidden] { display: none; }
+  .roster-panel-name { color: var(--accent); }
+  .roster-summary {
+    display: grid;
+    gap: .45rem;
+    margin: 0 0 2rem;
+    padding: .9rem 1rem;
+    border-left: 2px solid var(--accent);
+    background: var(--accent-dim);
+  }
+  @media (min-width: 760px) { .roster-summary { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .roster-panel:not([hidden]) { animation: roster-in .35s ease both; }
+  }
+  @keyframes roster-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }

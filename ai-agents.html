@@ -134,77 +134,334 @@
       </div>
     </div>
 
-    <figure class="flow flow--roster" aria-labelledby="agent-roster-title">
-      <figcaption><h3 class="flow-title" id="agent-roster-title">The roster</h3></figcaption>
-      <ol class="flow-steps">
-        <li class="flow-step">
-          <span class="flow-num">Mon–Sat · 6:45</span>
-          <span class="flow-name">Morning briefing</span>
-          <span class="flow-note">To-dos from every project, ranked A to D, plus up to four tasks Claude can take on after my go.</span>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num">Mon–Sat · 4× a day</span>
-          <span class="flow-name">Check-in</span>
-          <span class="flow-note">Only what is waiting on me since the last run. Stays silent when nothing is.</span>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num">Nightly</span>
-          <span class="flow-name">Study agent</span>
-          <span class="flow-note">One lecture script becomes an exercise booklet and Anki flashcards.</span>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num">Mondays</span>
-          <span class="flow-name">Internship scout</span>
-          <span class="flow-note">Career pages and job boards against my criteria. Ongoing for as long as necessary.</span>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num">Sundays</span>
-          <span class="flow-name">Product research</span>
-          <span class="flow-note">Finds products that already sell in ad libraries, scores them on six criteria and checks the unit economics against hard cut-offs.</span>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num">Daily</span>
-          <span class="flow-name">Follow-ups</span>
-          <span class="flow-note">Lists inquiries in my tutoring business still waiting for an answer and drafts a short nudge for each. After three tries it suggests closing the lead.</span>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num">Monthly</span>
-          <span class="flow-name">Month-end reminder</span>
-          <span class="flow-note">On the last day of the month: whom to ask for hours, so invoices go out by the 3rd.</span>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num">Nightly</span>
-          <span class="flow-name">Memory mirror</span>
-          <span class="flow-note">Copies what Claude remembers into my notes app, one way, so I can see and check it.</span>
-        </li>
-      </ol>
-    </figure>
+    <div class="roster" data-roster>
+      <h3 class="flow-title" id="agent-roster-title">The roster</h3>
+      <p class="roster-hint" id="agent-roster-hint">Select an agent to see how it works.</p>
 
-    <figure class="flow" aria-labelledby="agent-flow-title">
-      <figcaption><h3 class="flow-title" id="agent-flow-title">How the study agent works</h3></figcaption>
-      <ol class="flow-steps">
-        <li class="flow-step">
-          <span class="flow-num">01</span>
-          <span class="flow-name">Lecture script</span>
-          <span class="flow-note">Slides or a PDF, dropped into a course folder</span>
+      <!-- Phones: a dropdown -->
+      <label class="roster-select">
+        <span class="roster-select-label">Agent</span>
+        <select data-roster-select aria-describedby="agent-roster-hint">
+          <option value="briefing" selected>Morning briefing</option>
+          <option value="checkin">Check-in</option>
+          <option value="study">Study agent</option>
+          <option value="scout">Internship scout</option>
+          <option value="research">Product research</option>
+          <option value="followups">Follow-ups</option>
+          <option value="monthend">Month-end reminder</option>
+          <option value="mirror">Memory mirror</option>
+        </select>
+      </label>
+
+      <!-- Larger screens: one card per agent -->
+      <ul class="roster-grid" aria-labelledby="agent-roster-title">
+        <li>
+          <button type="button" class="roster-card" data-agent="briefing" aria-pressed="true" aria-controls="agent-briefing">
+            <span class="roster-when">Mon–Sat · 6:45</span>
+            <span class="roster-name">Morning briefing</span>
+            <span class="roster-note">To-dos from every project, ranked A to D, plus up to four tasks Claude can take on after my go.</span>
+          </button>
         </li>
-        <li class="flow-step">
-          <span class="flow-num">02</span>
-          <span class="flow-name">Exam profile</span>
-          <span class="flow-note">Built once per course from past exams: question types, points, recurring topics</span>
+        <li>
+          <button type="button" class="roster-card" data-agent="checkin" aria-pressed="false" aria-controls="agent-checkin">
+            <span class="roster-when">Mon–Sat · 4× a day</span>
+            <span class="roster-name">Check-in</span>
+            <span class="roster-note">Only what is waiting on me since the last run. Stays silent when nothing is.</span>
+          </button>
         </li>
-        <li class="flow-step">
-          <span class="flow-num">03</span>
-          <span class="flow-name">Exercise booklet</span>
-          <span class="flow-note">One per night, to stay within my usage budget</span>
+        <li>
+          <button type="button" class="roster-card" data-agent="study" aria-pressed="false" aria-controls="agent-study">
+            <span class="roster-when">Nightly</span>
+            <span class="roster-name">Study agent</span>
+            <span class="roster-note">One lecture script becomes an exercise booklet and Anki flashcards.</span>
+          </button>
         </li>
-        <li class="flow-step">
-          <span class="flow-num">04</span>
-          <span class="flow-name">Flashcards</span>
-          <span class="flow-note">15–40 Anki cards per script</span>
+        <li>
+          <button type="button" class="roster-card" data-agent="scout" aria-pressed="false" aria-controls="agent-scout">
+            <span class="roster-when">Mondays</span>
+            <span class="roster-name">Internship scout</span>
+            <span class="roster-note">Career pages and job boards against my criteria. Ongoing for as long as necessary.</span>
+          </button>
         </li>
-      </ol>
-    </figure>
+        <li>
+          <button type="button" class="roster-card" data-agent="research" aria-pressed="false" aria-controls="agent-research">
+            <span class="roster-when">Sundays</span>
+            <span class="roster-name">Product research</span>
+            <span class="roster-note">Finds products that already sell in ad libraries, scores them on six criteria and checks the unit economics against hard cut-offs.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="roster-card" data-agent="followups" aria-pressed="false" aria-controls="agent-followups">
+            <span class="roster-when">Daily</span>
+            <span class="roster-name">Follow-ups</span>
+            <span class="roster-note">Lists inquiries in my tutoring business still waiting for an answer and drafts a short nudge for each. After three tries it suggests closing the lead.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="roster-card" data-agent="monthend" aria-pressed="false" aria-controls="agent-monthend">
+            <span class="roster-when">Monthly</span>
+            <span class="roster-name">Month-end reminder</span>
+            <span class="roster-note">On the last day of the month: whom to ask for hours, so invoices go out by the 3rd.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="roster-card" data-agent="mirror" aria-pressed="false" aria-controls="agent-mirror">
+            <span class="roster-when">Evenings</span>
+            <span class="roster-name">Memory mirror</span>
+            <span class="roster-note">Copies what Claude remembers into my notes app, one way, so I can see and check it.</span>
+          </button>
+        </li>
+      </ul>
+
+      <figure class="flow roster-panel" id="agent-briefing" data-panel="briefing" aria-labelledby="agent-briefing-title">
+        <div class="roster-summary">
+          <span class="roster-when">Mon–Sat · 6:45</span>
+          <span class="roster-note">To-dos from every project, ranked A to D, plus up to four tasks Claude can take on after my go.</span>
+        </div>
+        <figcaption><h4 class="flow-title" id="agent-briefing-title">How the <span class="roster-panel-name">morning briefing</span> works</h4></figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-name">Every project</span>
+            <span class="flow-note">Reads what Claude remembers about each of my projects, plus dated to-dos from the other agents’ briefs.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">02</span>
+            <span class="flow-name">Only my to-dos</span>
+            <span class="flow-note">Deadlines, appointments and announced next steps. Each line needs a source; background and finished work drop out.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-name">A to D</span>
+            <span class="flow-note">Sorted by importance and urgency, with rules I set once per project, then by date.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">04</span>
+            <span class="flow-name">Go list</span>
+            <span class="flow-note">Up to four drafts, documents or research tasks Claude can start today. I reply “Go 1” and it gets to work.</span>
+          </li>
+        </ol>
+        <p class="flow-foot">It only reads until I reply: no messages to anyone, and it never changes its own schedule.</p>
+      </figure>
+
+      <figure class="flow roster-panel" id="agent-checkin" data-panel="checkin" aria-labelledby="agent-checkin-title" hidden>
+        <div class="roster-summary">
+          <span class="roster-when">Mon–Sat · 4× a day</span>
+          <span class="roster-note">Only what is waiting on me since the last run. Stays silent when nothing is.</span>
+        </div>
+        <figcaption><h4 class="flow-title" id="agent-checkin-title">How the <span class="roster-panel-name">check-in</span> works</h4></figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-name">Since the last run</span>
+            <span class="flow-note">Looks at recent chats, notes and documents, covering at least the last 24 hours.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">02</span>
+            <span class="flow-name">Done or stuck</span>
+            <span class="flow-note">Finds results that are finished but not sent, and next steps Claude offered that nobody started.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-name">Three groups</span>
+            <span class="flow-note">What Claude can do right now, what only I can do, and what is new.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">04</span>
+            <span class="flow-name">Or nothing</span>
+            <span class="flow-note">Short numbered lines I can answer from my phone, like “Go 1” or “done 3”. Nothing open, no message.</span>
+          </li>
+        </ol>
+        <p class="flow-foot">Capped at about a dozen tool calls per run, because it runs four times a day.</p>
+      </figure>
+
+      <figure class="flow roster-panel" id="agent-study" data-panel="study" aria-labelledby="agent-study-title" hidden>
+        <div class="roster-summary">
+          <span class="roster-when">Nightly</span>
+          <span class="roster-note">One lecture script becomes an exercise booklet and Anki flashcards.</span>
+        </div>
+        <figcaption><h4 class="flow-title" id="agent-study-title">How the <span class="roster-panel-name">study agent</span> works</h4></figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-name">Lecture script</span>
+            <span class="flow-note">Slides or a PDF, dropped into a course folder.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">02</span>
+            <span class="flow-name">Exam profile</span>
+            <span class="flow-note">Built once per course from past exams: question types, points, recurring topics.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-name">Exercise booklet</span>
+            <span class="flow-note">A summary with slide references, 12–25 exercises on three levels and a 30-minute mini exam. One per night, to stay within my usage budget.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">04</span>
+            <span class="flow-name">Flashcards</span>
+            <span class="flow-note">15–40 Anki cards per script.</span>
+          </li>
+        </ol>
+        <p class="flow-foot">It sticks to the script and marks anything it adds. When the exam scope is narrowed, it lists what drops out of finished booklets.</p>
+      </figure>
+
+      <figure class="flow roster-panel" id="agent-scout" data-panel="scout" aria-labelledby="agent-scout-title" hidden>
+        <div class="roster-summary">
+          <span class="roster-when">Mondays</span>
+          <span class="roster-note">Career pages and job boards against my criteria. Ongoing for as long as necessary.</span>
+        </div>
+        <figcaption><h4 class="flow-title" id="agent-scout-title">How the <span class="roster-panel-name">internship scout</span> works</h4></figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-name">My criteria</span>
+            <span class="flow-note">Role, start date, hours per week and location, plus a list of what not to report.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">02</span>
+            <span class="flow-name">About 25 lookups</span>
+            <span class="flow-note">Career pages of companies I collected first, then local and remote-first companies and job boards.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-name">Proof, not guesses</span>
+            <span class="flow-note">Remote work or a path to a junior role only counts if the page says so. Otherwise it says “unclear”.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">04</span>
+            <span class="flow-name">Only what is new</span>
+            <span class="flow-note">A sorted list with links, plus up to three companies worth a speculative application. Roles reported before are skipped.</span>
+          </li>
+        </ol>
+        <p class="flow-foot">It only reports: it never applies or contacts anyone.</p>
+      </figure>
+
+      <figure class="flow roster-panel" id="agent-research" data-panel="research" aria-labelledby="agent-research-title" hidden>
+        <div class="roster-summary">
+          <span class="roster-when">Sundays</span>
+          <span class="roster-note">Finds products that already sell in ad libraries, scores them on six criteria and checks the unit economics against hard cut-offs.</span>
+        </div>
+        <figcaption><h4 class="flow-title" id="agent-research-title">How the <span class="roster-panel-name">product research</span> works</h4></figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-name">Watchlist</span>
+            <span class="flow-note">Measures the strongest ads of current candidates again. Rising reach with few shops is good; many new shops mean saturation.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">02</span>
+            <span class="flow-name">Ad libraries</span>
+            <span class="flow-note">New searches with the problem words my target customers use, plus last spring’s ads for the season ahead.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-name">Knock-outs first</span>
+            <span class="flow-note">Risky product categories are out before any math. Then goods, shipping, import and payment fees: below a 2.5× markup, it is out.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">04</span>
+            <span class="flow-name">Six criteria</span>
+            <span class="flow-note">Reach, staying power, competition, audience, wow effect and margin, 0–3 points each. From 13 points it is a test candidate.</span>
+          </li>
+        </ol>
+        <p class="flow-foot">Read-only: it never orders, contacts suppliers or puts anything in a cart.</p>
+      </figure>
+
+      <figure class="flow roster-panel" id="agent-followups" data-panel="followups" aria-labelledby="agent-followups-title" hidden>
+        <div class="roster-summary">
+          <span class="roster-when">Daily</span>
+          <span class="roster-note">Lists inquiries in my tutoring business still waiting for an answer and drafts a short nudge for each. After three tries it suggests closing the lead.</span>
+        </div>
+        <figcaption><h4 class="flow-title" id="agent-followups-title">How the <span class="roster-panel-name">follow-ups</span> work</h4></figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-name">Open inquiries</span>
+            <span class="flow-note">Goes through my inquiry list and notes for everyone whose answer I am waiting on.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">02</span>
+            <span class="flow-name">What is settled</span>
+            <span class="flow-note">Anything I marked as answered or paused drops out. Nothing open, no message.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-name">A short nudge</span>
+            <span class="flow-note">One copy-ready message per person: two or three friendly sentences that ask only for what is missing. The wording changes from day to day.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">04</span>
+            <span class="flow-name">After three tries</span>
+            <span class="flow-note">It suggests closing the lead instead of nudging again.</span>
+          </li>
+        </ol>
+        <p class="flow-foot">It only drafts. I send every message myself.</p>
+      </figure>
+
+      <figure class="flow roster-panel" id="agent-monthend" data-panel="monthend" aria-labelledby="agent-monthend-title" hidden>
+        <div class="roster-summary">
+          <span class="roster-when">Monthly</span>
+          <span class="roster-note">On the last day of the month: whom to ask for hours, so invoices go out by the 3rd.</span>
+        </div>
+        <figcaption><h4 class="flow-title" id="agent-monthend-title">How the <span class="roster-panel-name">month-end reminder</span> works</h4></figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-name">Last day only</span>
+            <span class="flow-note">Scheduled for the 28th to the 31st, it only acts when tomorrow is the 1st.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">02</span>
+            <span class="flow-name">Who teaches whom</span>
+            <span class="flow-note">Pulls the current list of tutors and their students from my project notes.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-name">Copy-ready message</span>
+            <span class="flow-note">A short message for each tutor, asking for this month’s hours.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">04</span>
+            <span class="flow-name">By the 3rd</span>
+            <span class="flow-note">Once the hours are in, I write the invoices.</span>
+          </li>
+        </ol>
+        <p class="flow-foot">A reminder only: it does not change any documents.</p>
+      </figure>
+
+      <figure class="flow roster-panel" id="agent-mirror" data-panel="mirror" aria-labelledby="agent-mirror-title" hidden>
+        <div class="roster-summary">
+          <span class="roster-when">Evenings</span>
+          <span class="roster-note">Copies what Claude remembers into my notes app, one way, so I can see and check it.</span>
+        </div>
+        <figcaption><h4 class="flow-title" id="agent-mirror-title">How the <span class="roster-panel-name">memory mirror</span> works</h4></figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-name">All of Claude’s memory</span>
+            <span class="flow-note">Lists and reads every file Claude keeps in its memory.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">02</span>
+            <span class="flow-name">Into a sync folder</span>
+            <span class="flow-note">Writes each file unchanged into a separate folder of my Obsidian vault on my laptop.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-name">Readable notes</span>
+            <span class="flow-note">A small script turns the files into notes and marks outdated ones instead of deleting them.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">04</span>
+            <span class="flow-name">My view</span>
+            <span class="flow-note">I can browse what Claude knows right next to my own notes.</span>
+          </li>
+        </ol>
+        <p class="flow-foot">One way only: it never changes Claude’s memory or my own notes, and it deletes nothing.</p>
+      </figure>
+
+    </div>
 
     <div class="case-retro">
       <p class="case-retro-label">Looking back</p>

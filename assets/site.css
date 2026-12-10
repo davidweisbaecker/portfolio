@@ -1872,3 +1872,6 @@
   /* A single screenshot in a frame (coaching homepage) */
   .shot--single { max-width: 980px; }
   .shot--single img { display: block; width: 100%; height: auto; background: var(--bg-elev); }
+
+  /* Roster: same cards as .flow, but a grid without arrows */
+  .flow--roster .flow-step::after { content: none !important; }

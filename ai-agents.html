@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agents on the night shift — David Weisbäcker</title>
-<meta name="description" content="Since October 2026, two agents I built with Claude run on a schedule: one turns my lecture slides into exercise booklets every night, the other checks career pages for product internships every Monday.">
+<meta name="description" content="Eight agents I built with Claude run on a schedule: they plan my day, write study material, scout for roles, research products and follow up on open threads.">
 <meta name="theme-color" content="#0a0a0b">
 
 <!-- Open Graph / social preview (LinkedIn, WhatsApp, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://davidweisbaecker.de/ai-agents.html">
 <meta property="og:title" content="Agents on the night shift — David Weisbäcker">
-<meta property="og:description" content="Since October 2026, two agents I built with Claude run on a schedule: one turns my lecture slides into exercise booklets every night, the other checks career pages for product internships every Monday.">
+<meta property="og:description" content="Eight agents I built with Claude run on a schedule: they plan my day, write study material, scout for roles, research products and follow up on open threads.">
 <meta property="og:image" content="https://davidweisbaecker.de/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agents on the night shift — David Weisbäcker">
-<meta name="twitter:description" content="Since October 2026, two agents I built with Claude run on a schedule: one turns my lecture slides into exercise booklets every night, the other checks career pages for product internships every Monday.">
+<meta name="twitter:description" content="Eight agents I built with Claude run on a schedule: they plan my day, write study material, scout for roles, research products and follow up on open threads.">
 <meta name="twitter:image" content="https://davidweisbaecker.de/preview.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjYTNlNjM1Ii8+PHRleHQgeD0iNTAiIHk9IjU0IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBhMGEwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPkQ8L3RleHQ+PC9zdmc+">
 
@@ -80,7 +80,7 @@
         <h2 class="display">
           Agents on the <span class="accent">night&nbsp;shift</span>
         </h2>
-        <p class="case-sub">Since October 2026, two agents I built with Claude run on a schedule: one turns my lecture slides into exercise booklets every night, the other checks career pages for product internships every Monday.</p>
+        <p class="case-sub">Since October 2026, I have built a small team of agents with Claude. Eight of them run on a schedule, more than 50 times a week: they plan my day, write study material, scout for roles, research products and follow up on open threads.</p>
         <p class="case-takeaway">Writing an agent's brief is product work: define the output, set the limits, check the results.</p>
         <div class="tags">
           <span class="tag">AI Agents</span>
@@ -95,25 +95,90 @@
           <span class="case-step-num" aria-hidden="true">01</span>
           <div>
             <h3 class="case-step-title">The brief</h3>
-            <p>Each agent has a written brief, like a product requirement: inputs, the exact output format, a budget per run and hard limits. When the output misses, I fix the brief.</p>
+            <p>Each agent has a written brief, like a product requirement: inputs, the exact output format, a budget per run and hard limits. Briefs also know the calendar: the internship scout pauses while I'm abroad and switches itself off in 2028. When the output misses, I fix the brief.</p>
           </div>
         </li>
         <li class="case-step">
           <span class="case-step-num" aria-hidden="true">02</span>
           <div>
-            <h3 class="case-step-title">Study agent</h3>
-            <p>Every night it takes one lecture script from Google Drive and writes a printable exercise booklet: a summary with slide references, 12–25 exercises on three levels, a 30-minute mini exam and Anki flashcards. It sticks to the script and marks anything it adds.</p>
+            <h3 class="case-step-title">A daily rhythm</h3>
+            <p>At 6:45 a briefing pulls open to-dos from all my projects and ranks them A to D by importance and urgency. Four check-ins a day show only what is waiting on me. Anything Claude can do itself comes as a numbered item, and I reply “Go 1”.</p>
           </div>
         </li>
         <li class="case-step">
           <span class="case-step-num" aria-hidden="true">03</span>
           <div>
-            <h3 class="case-step-title">Internship scout</h3>
-            <p>Every Monday it checks dozens of career pages and job boards against my criteria and sends a short report. It only reports: it never applies or contacts anyone, and a role without a link doesn't count.</p>
+            <h3 class="case-step-title">Guardrails</h3>
+            <p>By default an agent only reads and reports until I answer. The one that wrote to suppliers did so under exact rules: fixed wording, at most two follow-ups each, and questions back went to me. When its job was done, it switched itself off.</p>
           </div>
         </li>
       </ol>
     </div>
+
+    <div class="stats stats--case" aria-label="The system at a glance">
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-lbl">Agents<br>on a schedule</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-lbl">Runs<br>per week</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4×</div>
+        <div class="stat-lbl">Check-ins<br>per day</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-lbl">Retired itself<br>when done</div>
+      </div>
+    </div>
+
+    <figure class="flow flow--roster" aria-labelledby="agent-roster-title">
+      <figcaption><h3 class="flow-title" id="agent-roster-title">The roster</h3></figcaption>
+      <ol class="flow-steps">
+        <li class="flow-step">
+          <span class="flow-num">Mon–Sat · 6:45</span>
+          <span class="flow-name">Morning briefing</span>
+          <span class="flow-note">To-dos from every project, ranked A to D, plus up to four tasks Claude can take on after my go.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Mon–Sat · 4× a day</span>
+          <span class="flow-name">Check-in</span>
+          <span class="flow-note">Only what is waiting on me since the last run. Stays silent when nothing is.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Nightly</span>
+          <span class="flow-name">Study agent</span>
+          <span class="flow-note">One lecture script becomes an exercise booklet and Anki flashcards.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Mondays</span>
+          <span class="flow-name">Internship scout</span>
+          <span class="flow-note">Career pages and job boards against my criteria. No link, no report.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Sundays</span>
+          <span class="flow-name">Product research</span>
+          <span class="flow-note">Finds products that already sell in ad libraries, scores them on six criteria and checks the unit economics against hard cut-offs.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Daily</span>
+          <span class="flow-name">Follow-ups</span>
+          <span class="flow-note">Lists inquiries in my tutoring business still waiting for an answer and drafts a short nudge for each. After three tries it suggests closing the lead.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Monthly</span>
+          <span class="flow-name">Month-end reminder</span>
+          <span class="flow-note">On the last day of the month: whom to ask for hours, so invoices go out by the 3rd.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Nightly</span>
+          <span class="flow-name">Memory mirror</span>
+          <span class="flow-note">Copies what Claude remembers into my notes app, one way, so I can see and check it.</span>
+        </li>
+      </ol>
+    </figure>
 
     <figure class="flow" aria-labelledby="agent-flow-title">
       <figcaption><h3 class="flow-title" id="agent-flow-title">How the study agent works</h3></figcaption>
@@ -140,6 +205,11 @@
         </li>
       </ol>
     </figure>
+
+    <div class="case-retro">
+      <p class="case-retro-label">Looking back</p>
+      <p>Two lessons shaped the system. With a tight usage limit, every brief now has a budget line: one booklet per night, about 25 searches per scout run. And the check-ins exist because work stalled for hours when an agent had finished and I didn't notice.</p>
+    </div>
 
     <div class="case-retro">
       <p class="case-retro-label">Product check</p>

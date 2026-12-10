@@ -282,6 +282,51 @@
     markBeat();
   });
 
+  /* ---------- Agent roster ----------
+     Cards (larger screens) and a dropdown (phones) choose one agent, and
+     only that agent's explanation is shown. The chosen card carries
+     aria-pressed="true", which is also what styles it. */
+  document.querySelectorAll('[data-roster]').forEach(function (roster) {
+    const cards  = Array.prototype.slice.call(roster.querySelectorAll('[data-agent]'));
+    const panels = Array.prototype.slice.call(roster.querySelectorAll('[data-panel]'));
+    const select = roster.querySelector('[data-roster-select]');
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!panels.length) return;
+
+    function panelFor(id) {
+      return panels.filter(function (p) { return p.getAttribute('data-panel') === id; })[0] || null;
+    }
+
+    function choose(id) {
+      const panel = panelFor(id);
+      if (!panel) return null;
+      cards.forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c.getAttribute('data-agent') === id));
+      });
+      panels.forEach(function (p) { p.hidden = p !== panel; });
+      if (select && select.value !== id) select.value = id;
+      // The flow cards moved: let the scroll highlight measure again
+      window.dispatchEvent(new Event('scroll'));
+      return panel;
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        const panel = choose(card.getAttribute('data-agent'));
+        // Bring the explanation into view if it starts below the screen
+        if (panel && panel.getBoundingClientRect().top > window.innerHeight - 160) {
+          panel.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      });
+    });
+    if (select) {
+      select.addEventListener('change', function () { choose(select.value); });
+    }
+
+    const pressed = cards.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })[0];
+    choose(pressed ? pressed.getAttribute('data-agent') : panels[0].getAttribute('data-panel'));
+  });
+
   /* ---------- Scroll-spy active state ----------
      Targets are organised as "groups" — each group activates as a single
      unit, even if it contains multiple DOM elements. This lets stat row
